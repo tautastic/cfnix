@@ -21,6 +21,14 @@
       light = "flexoki-dark";
     };
 
+    # The y wrapper moves the shell to the directory yazi wrote to its cwd-file.
+    # Only Q writes one; quitting any other way leaves the shell where it was.
+    keymap.mgr.prepend_keymap = [
+      { on = "q"; run = "quit --no-cwd-file"; desc = "Quit"; }
+      { on = "Q"; run = "quit"; desc = "Quit and move the shell here"; }
+      { on = "<C-c>"; run = "close --no-cwd-file"; desc = "Close the current tab, or quit if it's last"; }
+    ];
+
     settings = {
       mgr = {
         ratio = [ 1 3 4 ];

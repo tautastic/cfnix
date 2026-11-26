@@ -36,7 +36,8 @@ inside `nix shell .#redact`.
   switching, `-u` updates the flake inputs.
 - **Develop:** no toolchain is installed globally. `cd` into `~/.local/care/<lang>`
   (or use the bookmark `lc<lang>`, such as `lcgo`) and direnv loads that
-  language's tools; leaving unloads them. GoLand and WebStorm get the same tools.
+  language's tools; leaving unloads them. GoLand, WebStorm and CLion get the same
+  tools.
 - **Add or change a toolchain:** edit `toolchains.nix`; the dev shells, direnv
   files, IDE launchers and bookmarks all follow from it.
 - **Private values:** `redact edit NAME` changes one, `redact check` scans for a
@@ -47,13 +48,15 @@ inside `nix shell .#redact`.
 ```
 flake.nix          inputs, the one nixosConfiguration, and the devShells
 toolchains.nix     the toolchain registry: dev shells, direnv, IDE launchers, env
-bin/               nix-make
 local/             the two files that carry private values
 .redact/           the encrypted value store and its recipients; useless without
                    an identity
 hosts/nixos/       this machine: module list, disk layout, hardware facts
-modules/           system modules, imported by hosts/nixos
-home/              everything under ~, imported by hosts/nixos via home-manager
+modules/           system modules, imported by hosts/nixos; options.nix (the `me`
+                   settings) is imported by flake.nix, and gnome-slideshow/ is a
+                   home-manager module in a flake of its own
+home/              everything under ~, imported by hosts/nixos via home-manager;
+                   home/bin/ holds nix-make and the password-hash helpers
 ```
 
 How the private-value filter, the disk, the toolchains and the home directory

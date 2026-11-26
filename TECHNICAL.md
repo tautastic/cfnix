@@ -126,32 +126,44 @@ generated from it:
   (`use flake ~/.config/nixos#<lang>`) does not, and needs `nix-direnv-reload`
   after a registry change. direnv walks up, so project subfolders inherit it.
 - **IDE launchers.** `home/jetbrains.nix` wraps each IDE named in an entry's
-  `ides` so its `PATH` starts with that entry's packages. These wrappers carry
-  only the entry's packages, not a compiler: if cgo or node-gyp needs one inside
-  GoLand or WebStorm, add `p.gcc` to the `go` or `js` entry. There is no direnv
-  plugin, since projects under `~/.local/care/<lang>` get the toolchain from the
-  wrapper anyway.
+  `ides` so its `PATH` starts with that entry's packages: GoLand for `go`,
+  WebStorm for `js`, CLion for `c`. These wrappers carry only the entry's
+  packages, not the compiler `mkShell` adds to every dev shell: if cgo or
+  node-gyp needs one inside GoLand or WebStorm, add `p.gcc` to the `go` or `js`
+  entry. There is no direnv plugin, since projects under `~/.local/care/<lang>`
+  get the toolchain from the wrapper anyway.
 - **Bookmarks.** `home/zsh/zsh.nix` adds `lc<lang>`, which `cd`s to
   `~/.local/care/<lang>`.
 
 **Stable tool paths.** An IDE setting that needs an absolute executable path
 cannot use `PATH`, and a `/nix/store` path goes stale with every update. So
 `~/.local/share/ide-tools/<ide>/bin/` links the same tools (a `/bin`-only
-`buildEnv`, via `xdg.dataFile`) and is relinked at each activation. WebStorm's
-Biome plugin takes `~/.local/share/ide-tools/webstorm/bin/biome` as its
-executable, written out in full with the home directory expanded.
+`buildEnv`, via `xdg.dataFile`) and is relinked at each activation. A setting
+takes such a path written out in full, with the home directory expanded, as
+CLion's toolchain settings do below.
 
 **Generic binaries.** `modules/nix-ld.nix` enables `nix-ld`, so dynamically linked
 executables built for other distributions start instead of failing with the
 `stub-ld` error. That lets projects install their own tools with `pnpm install`,
 such as Cypress, which downloads an Electron binary. The module extends the
-`nix-ld` default libraries with what Electron loads: GTK 3, NSS, NSPR, ALSA, Mesa's
-GBM, DBus, CUPS, Pango, Cairo, and the X11 client libraries. It also means pnpm
+`nix-ld` default libraries with what Electron loads: GTK 3 and GLib, ATK and
+AT-SPI, NSS, NSPR, ALSA, Mesa's GBM and libdrm, DBus, CUPS, Pango, Cairo, expat,
+xkbcommon, and the X11 client libraries. It also means pnpm
 honours a project's `packageManager` pin: it downloads that release and runs it.
 
 **GoLand.** It passes the Global GOPATH from its own settings (Settings > Go >
 GOPATH) to every `go` command, so Nix cannot manage it. It has to be
 `~/.local/share/go`, or GoLand creates `~/go`.
+
+**CLion.** Its default toolchain builds with the bundled CMake, Ninja and GDB,
+and CMake takes `cc`, `c++`, `ar` and `ranlib` from the `c` entry's `gcc` on the
+wrapper's `PATH`. The entry's `cmake` and `make` are used only if a toolchain
+in Settings > Build, Execution, Deployment > Toolchains names them, through
+`~/.local/share/ide-tools/clion/bin/`. nixpkgs marks CLion 2026.2.4.1 insecure
+(NixOS/nixpkgs#590447) for a CVE in its bundled .NET runtime, which the nixpkgs
+build replaces with its own patched .NET 10. `modules/nix.nix` permits that exact
+version only: a newer CLion that is still flagged stops evaluation again, and
+once nixpkgs ships one that is not, the permit can go.
 
 ### `env`
 

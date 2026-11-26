@@ -15,7 +15,8 @@ usage: git identity                        show the identity of this repository
        git identity clone <name> <url> [<dir>]
                                            clone as <name> and keep using it
 
-The shell alias `gid` is short for `git identity`.
+The zsh function `gid` is short for `git identity`; it also refreshes the
+prompt's identity segment.
 USAGE
 }
 

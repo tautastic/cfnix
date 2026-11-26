@@ -128,7 +128,6 @@ in
     shellAliases = {
       g = "git";
       v = "$EDITOR";
-      yz = "yazi";
       cp = "cp -iv";
       mv = "mv -iv";
       rm = "rm -vI";
