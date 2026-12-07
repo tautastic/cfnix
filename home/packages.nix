@@ -55,6 +55,9 @@ in
     music-manager
 
     mistral-vibe-no-tests
+
+    prusa-slicer
+    openscad
   ] ++ [
     pkgs.unstable.claude-code
     pkgs.unstable.yt-dlp
