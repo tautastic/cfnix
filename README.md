@@ -56,7 +56,8 @@ modules/           system modules, imported by hosts/nixos; options.nix (the `me
                    settings) is imported by flake.nix, and gnome-slideshow/ is a
                    home-manager module in a flake of its own
 home/              everything under ~, imported by hosts/nixos via home-manager;
-                   home/bin/ holds nix-make and the password-hash helpers
+                   home/bin/ holds nix-make, solid-mcp (SolidCraft plus its MCP
+                   server) and the password-hash helpers
 ```
 
 How the private-value filter, the disk, the toolchains and the home directory

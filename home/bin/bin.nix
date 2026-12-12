@@ -18,9 +18,14 @@ let
       printf '%s' "$p1" | mkpasswd -m sha-512 -s
     '';
   };
+  solid-mcp = pkgs.writeShellApplication {
+    name = "solid-mcp";
+    runtimeInputs = [ pkgs.unstable.solidcraft ];
+    text = builtins.readFile ./solid-mcp.sh;
+  };
 in
 {
-  home.packages = [ mkpass nix-passwd ];
+  home.packages = [ mkpass nix-passwd solid-mcp ];
 
   home.file.".local/bin/nix-make" = {
     source = ../bin/nix-make;
