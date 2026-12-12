@@ -201,6 +201,13 @@ cache, and do not run `lake update` without a reason.
 folders. `Desktop`, `Public`, `Templates` and `Projects` are pointed at `~`, which
 is how `user-dirs.dirs` says "none", so they are not created.
 
+The Nautilus sidebar is the file `~/.config/gtk-3.0/bookmarks`, which
+`home/nautilus.nix` writes from its `sidebarFolders` list. GNOME's
+`xdg-user-dirs-gtk` replaces that file at every login, which would turn the Nix
+symlink into a plain file that Home Manager refuses to overwrite, so
+`nautilus.nix` also switches its autostart entry off. The sidebar changes only
+there.
+
 A tool that insists on a dotdirectory in `~` is redirected where it is defined:
 an `env` entry in `toolchains.nix` if it belongs to a toolchain, otherwise
 `home.sessionVariables` in `home/xdg.nix`. Home Manager's LibreWolf module

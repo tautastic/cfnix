@@ -43,21 +43,5 @@
       show-hidden = true;
       sort-directories-first = true;
     };
-
-    "org/gnome/nautilus/list-view" = {
-      default-column-order = [
-        "name" "date_modified" "size" "group" "owner" "permissions" "type"
-        "date_created" "date_accessed" "recency" "detailed_type"
-      ];
-      default-visible-columns = [ "name" "date_modified" "size" "permissions" ];
-      default-zoom-level = "small";
-    };
-    "org/gnome/nautilus/preferences" = {
-      date-time-format = "detailed";
-      default-folder-viewer = "list-view";
-      migrated-gtk-settings = true;
-      show-create-link = true;
-      show-delete-permanently = true;
-    };
   };
 }

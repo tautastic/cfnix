@@ -12,6 +12,7 @@
     ./jetbrains.nix
     ./kitty/kitty.nix
     ./librewolf.nix
+    ./nautilus.nix
     ./bin/bin.nix
     ./packages.nix
     ./toolchains.nix
