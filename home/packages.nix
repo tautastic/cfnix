@@ -59,7 +59,9 @@ in
     prusa-slicer
     openscad
   ] ++ [
+    pkgs.unstable.claude-agent-acp
     pkgs.unstable.claude-code
+    pkgs.unstable.solidcraft
     pkgs.unstable.yt-dlp
   ];
 }

@@ -10,6 +10,7 @@
     lcar = "~/.local/care";
     lshr = "~/.local/share";
     cfnix = "~/.config/nixos";
+    cad = "~/Documents/SolidCraft";
   };
   fileBookmarks = {
     cff = "~/.config/nixos/flake.nix";
