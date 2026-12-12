@@ -12,6 +12,8 @@ let
     dirs.pictures
     dirs.videos
     dirs.download
+    "${config.home.homeDirectory}/Documents/uni"
+    "${config.home.homeDirectory}/Documents/SolidCraft"
   ];
 
   # percent-encode each path segment, so a space or an umlaut survives
