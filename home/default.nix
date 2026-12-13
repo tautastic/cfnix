@@ -15,6 +15,7 @@
     ./nautilus.nix
     ./bin/bin.nix
     ./packages.nix
+    ./prusaslicer/prusaslicer.nix
     ./toolchains.nix
     ./vis/vis.nix
     ./xdg.nix

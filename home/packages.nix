@@ -43,7 +43,6 @@ in
     errands-no-tests
     localsend
     anki-no-system-certs
-    prusa-slicer
     openscad
 
     mufradat

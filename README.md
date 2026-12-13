@@ -42,6 +42,9 @@ inside `nix shell .#redact`.
   files, IDE launchers and bookmarks all follow from it.
 - **Private values:** `redact edit NAME` changes one, `redact check` scans for a
   leak. A new file has to be `git add`ed before Nix can see it.
+- **Slicer profiles:** print and printer profiles are edited in `home/prusaslicer/`
+  and rebuilt. Filament settings are edited in Spoolman and reach PrusaSlicer the
+  next time it starts.
 
 ## Layout
 
@@ -60,5 +63,5 @@ home/              everything under ~, imported by hosts/nixos via home-manager;
                    server) and the password-hash helpers
 ```
 
-How the private-value filter, the disk, the toolchains and the home directory
-layout work is in [TECHNICAL.md](TECHNICAL.md).
+How the private-value filter, the disk, the toolchains, the home directory
+layout, the PrusaSlicer profiles and Spoolman work is in [TECHNICAL.md](TECHNICAL.md).

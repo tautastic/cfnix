@@ -219,6 +219,84 @@ What cannot be moved stays: `~/.ssh` (OpenSSH), `~/.pki` (NSS's shared certifica
 database), `~/.java` (the JDK's preferences), `~/.claude` and `~/.claude.json`
 (Claude Code), and `~/.zshenv`, the one stub that points zsh at `~/.config/zsh`.
 
+## PrusaSlicer
+
+The print and printer presets are defined in Nix, in `home/prusaslicer/`:
+`print.nix` and `printer.nix` hold one attribute set per preset, and
+`prusaslicer.nix` writes each as `~/.config/PrusaSlicer/<kind>/<name>.ini`, where
+the file name is the preset name. The filament presets come from Spoolman, not from
+Nix (see Spoolman below). `PrusaSlicer.ini` (selected presets, window state,
+recent folders) and the `vendor/` and `cache/` directories (the Creality and
+Prusa bundles PrusaSlicer downloads and updates itself) are state too. The
+presets only name a vendor preset in `inherits`; the bundle behind it stays
+PrusaSlicer's. No print or filament preset is limited to a printer: their
+compatibility conditions are empty, so every preset shows for every printer.
+
+A generated file has `key = value` lines, one per key, sorted, after a one-line
+header. PrusaSlicer loads a user file on top of its own defaults, not on top of the
+preset named in `inherits`, so every profile lists every key. To keep that
+readable, the print profiles share a `base` set and override only what differs.
+G-code keys are written as multi-line strings and passed through `gcode`, which
+joins the lines with the literal `\n` PrusaSlicer stores.
+
+The print and printer files are read-only symlinks into the Nix store, so "Save
+preset" in the GUI cannot overwrite them. Change a value in `home/prusaslicer/`
+and rebuild. To add a print or printer profile, add an attribute to the matching
+file, named like the preset, and rebuild.
+
+## Spoolman
+
+`modules/services/spoolman.nix` enables `services.spoolman`. It listens on
+`127.0.0.1:7912` only, because the firewall is off (`modules/networking.nix`) and
+anything bound to `0.0.0.0` would be open to the network. Open
+`http://127.0.0.1:7912` in a browser.
+
+The SQLite database holds the remaining weight of every spool. It is state, not
+configuration: it lives in `/var/lib/spoolman` (really `/var/lib/private/spoolman`,
+since the unit uses `DynamicUser`), outside the repo and the Nix store, and is the
+thing to back up.
+
+Marlin cannot report how much filament a print used, so usage is entered by hand.
+
+### Filament presets
+
+Spoolman is the only place a filament's settings are edited. `spoolman-sync`
+(`home/prusaslicer/spoolman-sync.sh`) writes one PrusaSlicer filament preset per
+Spoolman filament into `~/.config/PrusaSlicer/filament/`, named vendor then
+filament (vendor `eSUN`, filament `PLA Basic Blue` is the preset `eSUN PLA Basic
+Blue`). The `prusa-slicer` on `PATH` is a wrapper that runs it first, so every
+launch starts with current presets; run `spoolman-sync` by hand to refresh without
+restarting. If Spoolman is down the last synced presets are used. Presets are only
+read at startup, so restart PrusaSlicer after editing a filament.
+
+A preset is built in three layers, later ones winning:
+
+1. The stock values of the filament's material, `home/prusaslicer/materials.nix`
+   (`PLA`, `TPU` and `PETG`: fans, ramming). A filament of another material
+   is skipped with a message until that material is added there. A filament
+   without both temperatures is skipped too, so a preset never falls back to the
+   slicer's own temperatures.
+2. What Spoolman holds: vendor, material, colour, density, diameter, price, the
+   nozzle and bed temperatures (the first-layer ones follow them). The comment is
+   not used.
+3. The filament's extra fields. An extra field named like a key the preset already
+   has is written as it is, so any key can be overridden by adding a field of that
+   name under Settings in the web UI. `spoolman-sync` creates four of these:
+   `first_layer_temperature`, `filament_max_volumetric_speed`, `min_print_speed`
+   and `filament_retract_speed`. Any other extra field stays in Spoolman. It makes
+   ten more, for reading there: `type` (Basic, Silk, High Speed), `nozzle_range`
+   and `bed_range` (the maker's ranges), `drying` (temperature and time),
+   `print_notes` (cautions that matter when printing), `td_value` (HueForge
+   transmission distance), `k_value` (pressure advance), `gtin` (barcodes), and
+   `retailer_link` and `maker_link` (where to buy). The web UI lists them in the
+   order of `extras` in the script, so a new field goes where it belongs there.
+
+A preset the script wrote is recognisable by its first line. It is overwritten on
+the next sync, so "Save preset" on one is lost, and it is deleted once its filament
+is gone from Spoolman. A preset made in the GUI under another name is left alone.
+The extra fields and every value are in the database, so the database backup
+covers them.
+
 ## Checking a change
 
 ```sh
