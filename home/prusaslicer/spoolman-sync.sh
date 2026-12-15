@@ -1,16 +1,6 @@
-# Writes one PrusaSlicer filament preset per Spoolman filament, so Spoolman is
-# the only place a filament's settings are edited. A preset is the material's
-# stock values (materials.nix), then what Spoolman holds, then each extra field
-# of the filament that is named like a key the preset already has. Other extra
-# fields are for reading in Spoolman only.
-
 api=http://127.0.0.1:7912/api/v1
 dir=${XDG_CONFIG_HOME:-$HOME/.config}/PrusaSlicer/filament
 header='# written by spoolman-sync from Spoolman; edit the filament there'
-# Extra fields Spoolman gets, so they can be filled in its web UI, in the order it
-# shows them. The first_layer_temperature, filament_max_volumetric_speed,
-# min_print_speed and filament_retract_speed fields set a PrusaSlicer key; the
-# others are only for reading.
 extras=(
   type
   nozzle_range bed_range first_layer_temperature
@@ -37,9 +27,6 @@ jq -r --slurpfile m "$MATERIALS_JSON" '
   "spoolman-sync: skipping \(.name), it needs a material with defaults and both temperatures"
 ' <<<"$filaments" >&2
 
-# All presets are built before any is written or removed, so a failure here
-# leaves the last synced presets as they are. The output is "name NUL file text
-# NUL" per filament.
 presets=$(mktemp)
 trap 'rm -f "$presets"' EXIT
 jq -j --slurpfile m "$MATERIALS_JSON" --arg header "$header" '
@@ -75,7 +62,6 @@ while IFS= read -r -d '' name && IFS= read -r -d '' text; do
   written["$name.ini"]=1
 done <"$presets"
 
-# Presets this script wrote for a filament that is gone from Spoolman.
 for file in "$dir"/*.ini; do
   [[ -e $file ]] || continue
   if [[ $(head -n1 "$file") == "$header" && -z ${written["${file##*/}"]:-} ]]; then

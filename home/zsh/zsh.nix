@@ -70,11 +70,9 @@ let
 
     [[ -f "${config.xdg.configHome}/zsh/.p10k.zsh" ]] && source "${config.xdg.configHome}/zsh/.p10k.zsh"
 
-    # Written by the ocaml devShell, absent otherwise.
     [[ ! -r "$OPAMROOT/opam-init/init.zsh" ]] \
       || source "$OPAMROOT/opam-init/init.zsh" >/dev/null 2>&1
 
-    # Named directories
     ${namedDirs}
   '';
 in

@@ -1,8 +1,6 @@
 { lib, pkgs, ... }:
 
 let
-  # PrusaSlicer stores a G-code block on one line with a literal \n between
-  # lines. This lets the profiles hold it as a normal multi-line string.
   gcode = s: lib.replaceStrings [ "\n" ] [ "\\n" ] (lib.removeSuffix "\n" s);
 
   profiles = {
@@ -10,8 +8,6 @@ let
     printer = import ./printer.nix { inherit gcode; };
   };
 
-  # A profile file is `key = value`, one per line, keys sorted. The file name
-  # is the preset name.
   ini =
     attrs:
     "# managed by Nix, see home/prusaslicer/\n"
@@ -35,8 +31,6 @@ let
     text = builtins.readFile ./spoolman-sync.sh;
   };
 
-  # Syncs the filament presets just before PrusaSlicer reads them. If Spoolman
-  # is down, the presets from the last sync are used.
   prusa-slicer = pkgs.symlinkJoin {
     name = "prusa-slicer-synced";
     paths = [ pkgs.prusa-slicer ];
@@ -52,6 +46,5 @@ in
     spoolman-sync
   ];
 
-  # One entry per file, so print/ and printer/ stay real directories.
   xdg.configFile = presets "print" // presets "printer";
 }

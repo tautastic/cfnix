@@ -73,8 +73,6 @@ trap stop_children EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
 
-# Both run in the background so that a signal reaches the traps at once instead
-# of after the foreground child ended; the MCP server gets this script's stdin.
 if ! $headless; then
   solidcraft --control "$port" >&2 </dev/null &
   pids+=($!)

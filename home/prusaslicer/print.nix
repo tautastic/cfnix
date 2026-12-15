@@ -1,7 +1,3 @@
-# Every key of the stock "0.16 mm OPTIMAL (0.4 mm nozzle) @CREALITY" preset, with the
-# frame profile's changes applied. PrusaSlicer loads a user file on top of its own
-# defaults, not on top of the preset named in `inherits`, so a profile must list
-# every key. The other profiles override only what differs from this one.
 let
   base = {
     arc_fitting = "disabled";
@@ -20,8 +16,8 @@ let
     bridge_flow_ratio = "0.85";
     bridge_speed = "25";
     brim_separation = "0";
-    brim_type = "outer_only";
-    brim_width = "5";
+    brim_type = "no_brim";
+    brim_width = "0";
     compatible_printers = "";
     compatible_printers_condition = "";
     complete_objects = "0";
@@ -90,7 +86,6 @@ let
     min_skirt_length = "4";
     mmu_segmented_region_interlocking_depth = "0";
     mmu_segmented_region_max_width = "0";
-    notes = ''"Frame, printed standing up (195 mm tall), no supports.\nChanges from 0.16 mm OPTIMAL: 5 mm outer brim (tall part on a moving bed), Detect bridging perimeters on (the window tops and the ceiling bridge over air).\nUnchanged and relied on: 3 perimeters, 15% infill, Arachne, 0.2 mm first layer, 0.16 mm layers."'';
     only_one_perimeter_first_layer = "0";
     only_retract_when_crossing_perimeters = "0";
     ooze_prevention = "0";
@@ -142,7 +137,7 @@ let
     standby_temperature_delta = "-5";
     support_material = "0";
     support_material_angle = "0";
-    support_material_auto = "1";
+    support_material_auto = "0";
     support_material_bottom_contact_distance = "0";
     support_material_bottom_interface_layers = "-1";
     support_material_buildplate_only = "0";
@@ -205,19 +200,14 @@ let
 in
 {
   "Incense holder - frame" = base // {
-    brim_type = "no_brim";
-    brim_width = "0";
     fill_density = "30%";
     fill_pattern = "gyroid";
-    notes = ''"Frame body and lid, printed standing up (195 mm tall), no supports.\nChanges from 0.16 mm OPTIMAL: no brim, 6 perimeters (the walls and the lips around the panel windows come out solid), 30% gyroid infill for the corner posts, Detect bridging perimeters on (the window tops and the ceiling bridge over air).\nKeep 0.16 mm layers: at 0.2 mm PrusaSlicer warns of long bridging extrusions. The frame breaks along its layers, so print it with the frame filament (hotter, less fan).\nUnchanged and relied on: Arachne, 0.2 mm first layer, 0.16 mm layers."'';
     perimeters = "6";
   };
 
   "Incense holder - panels" = base // {
-    brim_width = "0";
     fill_density = "100%";
     fill_pattern = "rectilinear";
-    notes = ''"Side panels, printed flat, front face up. Two copies per plate.\nChanges from 0.16 mm OPTIMAL: 100% infill with the rectilinear pattern (grid is not allowed at 100%; the part is only 3.08 mm thick, so this leaves no gaps in thin strokes).\nTwo-colour panels: add a colour change at layer 15 (z 2.44 mm), the first layer above the 2.28 mm recess floor.\nUnchanged and relied on: 3 perimeters, Arachne (needed for the thin letter strokes), 0.2 mm first layer, 0.16 mm layers."'';
     overhangs = "0";
   };
 
@@ -225,14 +215,12 @@ in
     avoid_crossing_perimeters = "0";
     avoid_crossing_perimeters_max_detour = "0";
     bridge_flow_ratio = "0.95";
-    brim_width = "0";
     default_acceleration = "1200";
     external_perimeter_speed = "35";
     fill_pattern = "gyroid";
     infill_speed = "80";
     inherits = "0.20 mm NORMAL (0.4 mm nozzle) @CREALITY";
     layer_height = "0.2";
-    notes = "";
     overhangs = "0";
     perimeter_speed = "50";
     perimeters = "4";

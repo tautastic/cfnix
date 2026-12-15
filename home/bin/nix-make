@@ -1,20 +1,23 @@
 #!/usr/bin/env bash
-# Rebuilds this machine from the flake at ~/.config/nixos.
-#
-#   nix-make              nh os switch --install-bootloader, from the flake
-#   nix-make -b|--boot    nh os boot --install-bootloader: the new generation
-#                         becomes the boot default, the running system is untouched
-#   nix-make -u|--update  nix flake update (every input the flake locks)
-#   nix-make -h|--help    this text
-#
-# Writes its own zsh completion to the user's site-functions directory on
-# every run, since it is a plain script rather than a completion-aware CLI.
 
 set -euo pipefail
 
 FLAKE="$HOME/.config/nixos"
 
-usage() { awk 'NR>1 && /^#/ { sub(/^# ?/, ""); print; next } NR>1 { exit }' "$0"; }
+usage() {
+  cat <<'EOF'
+Rebuilds this machine from the flake at ~/.config/nixos.
+
+  nix-make              nh os switch --install-bootloader, from the flake
+  nix-make -b|--boot    nh os boot --install-bootloader: the new generation
+                        becomes the boot default, the running system is untouched
+  nix-make -u|--update  nix flake update (every input the flake locks)
+  nix-make -h|--help    this text
+
+Writes its own zsh completion to the user's site-functions directory on
+every run, since it is a plain script rather than a completion-aware CLI.
+EOF
+}
 
 install_completion() {
   local dir="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions"

@@ -2,10 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">	
 <plist version="1.0">
 <dict>
-	<!-- 
-		Based on Flexoki Dark for Sublime Text:
-		https://github.com/kepano/flexoki-sublime
-	-->
 	<key>name</key>
 	<string>Flexoki Dark</string>
 	<key>originalAuthor</key>

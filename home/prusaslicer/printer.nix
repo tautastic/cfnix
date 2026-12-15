@@ -1,5 +1,3 @@
-# `gcode` turns a readable multi-line string into the one-line form PrusaSlicer
-# stores, with a literal \n between lines.
 { gcode }:
 
 {
@@ -99,8 +97,6 @@
     retract_speed = "30";
     silent_mode = "0";
     single_extruder_multi_material = "0";
-    # Heats the bed, homes, builds the bed mesh (G29) and prints a purge line; the
-    # last move lifts Z while leaving the line so the nozzle does not drag it.
     start_gcode = gcode ''
       G90
       M83

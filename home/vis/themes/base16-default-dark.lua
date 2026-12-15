@@ -1,7 +1,3 @@
--- base16-vis (https://github.com/pshevtsov/base16-vis)
--- by Petr Shevtsov
--- Default Dark scheme by Chris Kempson (http://chriskempson.com)
-
 local lexers = vis.lexers
 
 local colors = {

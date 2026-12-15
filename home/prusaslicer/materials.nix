@@ -1,6 +1,3 @@
-# Stock values per material: everything PrusaSlicer needs in a filament preset
-# that Spoolman has no field for. The values Spoolman does hold, and the extra
-# fields named like PrusaSlicer keys, are written over these.
 let
   PLA = {
     bridge_fan_speed = "100";
@@ -36,7 +33,6 @@ let
     filament_multitool_ramming = "0";
     filament_multitool_ramming_flow = "10";
     filament_multitool_ramming_volume = "10";
-    filament_notes = "";
     filament_purge_multiplier = "100%";
     filament_ramming_parameters = ''"120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6"'';
     filament_retract_before_travel = "nil";
@@ -97,7 +93,6 @@ in
     min_fan_speed = "0";
   };
 
-  # Generic PETG @CREALITY from the Creality vendor bundle, on top of PLA.
   PETG = PLA // {
     disable_fan_first_layers = "3";
     extrusion_multiplier = "1";
