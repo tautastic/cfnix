@@ -5,18 +5,20 @@ set -euo pipefail
 FLAKE="$HOME/.config/nixos"
 
 usage() {
-  cat <<'EOF'
+  cat <<'USAGE'
 Rebuilds this machine from the flake at ~/.config/nixos.
 
-  nix-make              nh os switch --install-bootloader, from the flake
-  nix-make -b|--boot    nh os boot --install-bootloader: the new generation
-                        becomes the boot default, the running system is untouched
+  nix-make              nix fmt, then nh os switch --install-bootloader
+  nix-make -b|--boot    nix fmt, then nh os boot --install-bootloader: the new
+                        generation becomes the boot default, the running system
+                        is untouched
+  nix-make --no-fmt     skip nix fmt before the rebuild
   nix-make -u|--update  nix flake update (every input the flake locks)
   nix-make -h|--help    this text
 
 Writes its own zsh completion to the user's site-functions directory on
 every run, since it is a plain script rather than a completion-aware CLI.
-EOF
+USAGE
 }
 
 install_completion() {
@@ -27,8 +29,9 @@ install_completion() {
 #compdef nix-make
 _nix-make() {
   _arguments \
-    '(-b --boot)'{-b,--boot}'[make the new generation the boot default, without switching now]' \
-    '(-u --update)'{-u,--update}'[update every input the flake locks]' \
+    '(-b --boot -u --update)'{-b,--boot}'[make the new generation the boot default, without switching now]' \
+    '(-b --boot -u --update)'{-u,--update}'[update every input the flake locks]' \
+    '--no-fmt[skip nix fmt before the rebuild]' \
     '(-h --help)'{-h,--help}'[show usage]'
 }
 _nix-make "$@"
@@ -43,23 +46,31 @@ ZSH
 
 install_completion
 
-case "${1:-}" in
-  -b | --boot)
-    exec nh os boot --install-bootloader "$FLAKE"
-    ;;
-  -u | --update)
-    exec nix flake update --flake "$FLAKE"
-    ;;
-  -h | --help)
-    usage
-    exit 0
-    ;;
-  "")
-    exec nh os switch --install-bootloader "$FLAKE"
-    ;;
-  *)
-    echo "nix-make: unknown option: $1" >&2
-    usage >&2
-    exit 2
-    ;;
-esac
+mode=switch
+fmt=1
+for arg in "$@"; do
+  case "$arg" in
+    -b | --boot) mode=boot ;;
+    -u | --update) mode=update ;;
+    --no-fmt) fmt=0 ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "nix-make: unknown option: $arg" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+done
+
+if [[ $mode == update ]]; then
+  exec nix flake update --flake "$FLAKE"
+fi
+
+if ((fmt)); then
+  (cd "$FLAKE" && nix fmt)
+fi
+
+exec nh os "$mode" --install-bootloader "$FLAKE"

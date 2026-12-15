@@ -156,6 +156,6 @@
 
       packages.${system}.redact = pkgs.redact;
 
-      formatter.${system} = pkgs.nixfmt;
+      formatter.${system} = pkgs.nixfmt-tree;
     };
 }

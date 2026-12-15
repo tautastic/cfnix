@@ -32,7 +32,8 @@ inside `nix shell .#redact`.
 
 ## Daily use
 
-- **Rebuild:** `nix-make`. `-b` makes the new generation the boot default without
+- **Rebuild:** `nix-make` formats the Nix files with `nix fmt` first (`--no-fmt` skips
+  that), then switches. `-b` makes the new generation the boot default without
   switching, `-u` updates the flake inputs.
 - **Develop:** no toolchain is installed globally. `cd` into `~/.local/care/<lang>`
   (or use the bookmark `lc<lang>`, such as `lcgo`) and direnv loads that
