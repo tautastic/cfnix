@@ -34,19 +34,21 @@ in
 
       identities = mkOption {
         description = "Signing/authoring identities, switched with git-identity.";
-        type = types.attrsOf (types.submodule {
-          options = {
-            email = mkOption { type = types.str; };
-            key = mkOption {
-              type = types.str;
-              description = "Filename of the ssh key under ~/.ssh.";
+        type = types.attrsOf (
+          types.submodule {
+            options = {
+              email = mkOption { type = types.str; };
+              key = mkOption {
+                type = types.str;
+                description = "Filename of the ssh key under ~/.ssh.";
+              };
+              color = mkOption {
+                type = types.ints.between 0 255;
+                description = "256-colour index for the prompt segment.";
+              };
             };
-            color = mkOption {
-              type = types.ints.between 0 255;
-              description = "256-colour index for the prompt segment.";
-            };
-          };
-        });
+          }
+        );
       };
     };
   };
@@ -56,9 +58,7 @@ in
       assertion = config.me.git.identities ? ${config.me.git.default};
       message = ''
         me.git.default is "${config.me.git.default}", which is not one of the
-        identities in local/settings.nix (${
-          lib.concatStringsSep ", " (lib.attrNames config.me.git.identities)
-        }).
+        identities in local/settings.nix (${lib.concatStringsSep ", " (lib.attrNames config.me.git.identities)}).
       '';
     }
   ];

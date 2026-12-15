@@ -14,12 +14,14 @@
 
     ensureDatabases = config.me.databases;
 
-    ensureUsers = [{
-      name = config.me.username;
-      ensureClauses = {
-        createdb = true;
-        password = config.me.postgresVerifier;
-      };
-    }];
+    ensureUsers = [
+      {
+        name = config.me.username;
+        ensureClauses = {
+          createdb = true;
+          password = config.me.postgresVerifier;
+        };
+      }
+    ];
   };
 }

@@ -13,12 +13,12 @@ let
     "${config.home.homeDirectory}/Documents/SolidCraft"
   ];
 
-  uri = path:
-    "file://" + lib.concatMapStringsSep "/" lib.escapeURL (lib.splitString "/" path);
+  uri = path: "file://" + lib.concatMapStringsSep "/" lib.escapeURL (lib.splitString "/" path);
 in
 {
-  xdg.configFile."gtk-3.0/bookmarks".text =
-    lib.concatMapStrings (path: "${uri path}\n") sidebarFolders;
+  xdg.configFile."gtk-3.0/bookmarks".text = lib.concatMapStrings (
+    path: "${uri path}\n"
+  ) sidebarFolders;
 
   xdg.configFile."autostart/user-dirs-update-gtk.desktop".text = ''
     [Desktop Entry]
@@ -31,10 +31,24 @@ in
   dconf.settings = {
     "org/gnome/nautilus/list-view" = {
       default-column-order = [
-        "name" "date_modified" "size" "group" "owner" "permissions" "type"
-        "date_created" "date_accessed" "recency" "detailed_type"
+        "name"
+        "date_modified"
+        "size"
+        "group"
+        "owner"
+        "permissions"
+        "type"
+        "date_created"
+        "date_accessed"
+        "recency"
+        "detailed_type"
       ];
-      default-visible-columns = [ "name" "date_modified" "size" "permissions" ];
+      default-visible-columns = [
+        "name"
+        "date_modified"
+        "size"
+        "permissions"
+      ];
       default-zoom-level = "small";
     };
     "org/gnome/nautilus/preferences" = {

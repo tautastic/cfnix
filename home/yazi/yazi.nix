@@ -22,14 +22,30 @@
     };
 
     keymap.mgr.prepend_keymap = [
-      { on = "q"; run = "quit --no-cwd-file"; desc = "Quit"; }
-      { on = "Q"; run = "quit"; desc = "Quit and move the shell here"; }
-      { on = "<C-c>"; run = "close --no-cwd-file"; desc = "Close the current tab, or quit if it's last"; }
+      {
+        on = "q";
+        run = "quit --no-cwd-file";
+        desc = "Quit";
+      }
+      {
+        on = "Q";
+        run = "quit";
+        desc = "Quit and move the shell here";
+      }
+      {
+        on = "<C-c>";
+        run = "close --no-cwd-file";
+        desc = "Close the current tab, or quit if it's last";
+      }
     ];
 
     settings = {
       mgr = {
-        ratio = [ 1 3 4 ];
+        ratio = [
+          1
+          3
+          4
+        ];
         sort_by = "natural";
         sort_sensitive = true;
         sort_reverse = false;
@@ -46,7 +62,12 @@
         max_width = 600;
         max_height = 900;
         ueberzug_scale = 1;
-        ueberzug_offset = [ 0 0 0 0 ];
+        ueberzug_offset = [
+          0
+          0
+          0
+          0
+        ];
       };
 
       tasks = {
@@ -56,15 +77,27 @@
       };
 
       opener = {
-        edit = [ { run = ''$EDITOR %s''; block = true; desc = "Edit"; } ];
+        edit = [
+          {
+            run = "$EDITOR %s";
+            block = true;
+            desc = "Edit";
+          }
+        ];
       };
 
       plugin = {
         prepend_preloaders = [
-          { mime = "{audio,video,image}/*"; run = "mediainfo"; }
+          {
+            mime = "{audio,video,image}/*";
+            run = "mediainfo";
+          }
         ];
         prepend_previewers = [
-          { mime = "{audio,video,image}/*"; run = "mediainfo"; }
+          {
+            mime = "{audio,video,image}/*";
+            run = "mediainfo";
+          }
         ];
       };
     };

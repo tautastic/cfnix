@@ -1,4 +1,10 @@
-{ config, lib, pkgs, me, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  me,
+  ...
+}:
 
 let
   registry = me.git;
@@ -18,27 +24,44 @@ let
 
   gitIdentity = pkgs.writeShellApplication {
     name = "git-identity";
-    runtimeInputs = [ pkgs.git pkgs.openssh ];
+    runtimeInputs = [
+      pkgs.git
+      pkgs.openssh
+    ];
     text = builtins.readFile ./git-identity.sh;
   };
 
   zshMap = name: pairs: ''
     ${name}=(
-    ${lib.concatStringsSep "\n"
-      (map (p: "  ${lib.escapeShellArg p.key} ${lib.escapeShellArg p.value}") pairs)}
+    ${lib.concatStringsSep "\n" (
+      map (p: "  ${lib.escapeShellArg p.key} ${lib.escapeShellArg p.value}") pairs
+    )}
     )'';
 
   promptTable = ''
     typeset -gA _git_identity_name _git_identity_key _git_identity_color
-    ${zshMap "_git_identity_name"
-      (lib.mapAttrsToList (n: id: { key = id.email; value = n; }) identities)}
-    ${zshMap "_git_identity_key"
-      (lib.mapAttrsToList (n: id: { key = n; value = keyPath id; }) identities)}
-    ${zshMap "_git_identity_color"
-      (lib.mapAttrsToList (n: id: { key = n; value = toString id.color; }) identities)}
+    ${zshMap "_git_identity_name" (
+      lib.mapAttrsToList (n: id: {
+        key = id.email;
+        value = n;
+      }) identities
+    )}
+    ${zshMap "_git_identity_key" (
+      lib.mapAttrsToList (n: id: {
+        key = n;
+        value = keyPath id;
+      }) identities
+    )}
+    ${zshMap "_git_identity_color" (
+      lib.mapAttrsToList (n: id: {
+        key = n;
+        value = toString id.color;
+      }) identities
+    )}
   '';
 
-in {
+in
+{
   home.packages = [ gitIdentity ];
 
   programs.git = {
@@ -52,9 +75,9 @@ in {
     };
   };
 
-  xdg.configFile = lib.mapAttrs'
-    (name: id: lib.nameValuePair "git/identities/${name}" { text = identityFile name id; })
-    identities;
+  xdg.configFile = lib.mapAttrs' (
+    name: id: lib.nameValuePair "git/identities/${name}" { text = identityFile name id; }
+  ) identities;
 
   home.file."${config.xdg.configHome}/zsh/git-identity.zsh".text =
     promptTable + "\n" + builtins.readFile ./prompt.zsh;

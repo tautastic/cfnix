@@ -1,4 +1,9 @@
-{ config, lib, toolchains, ... }:
+{
+  config,
+  lib,
+  toolchains,
+  ...
+}:
 
 let
   home = config.home.homeDirectory;
@@ -20,6 +25,7 @@ in
     };
   };
 
-  home.file = lib.mapAttrs' (name: _:
-    lib.nameValuePair "${care}/${name}/.envrc" { text = envrc name; }) toolchains;
+  home.file = lib.mapAttrs' (
+    name: _: lib.nameValuePair "${care}/${name}/.envrc" { text = envrc name; }
+  ) toolchains;
 }

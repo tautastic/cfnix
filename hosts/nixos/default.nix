@@ -1,4 +1,12 @@
-{ config, hostname, stateVersion, nix-jetbrains-plugins, toolchains, gnome-slideshow, ... }:
+{
+  config,
+  hostname,
+  stateVersion,
+  nix-jetbrains-plugins,
+  toolchains,
+  gnome-slideshow,
+  ...
+}:
 
 {
   imports = [
@@ -30,7 +38,12 @@
     useUserPackages = true;
     extraSpecialArgs = {
       inherit (config) me;
-      inherit stateVersion nix-jetbrains-plugins toolchains gnome-slideshow;
+      inherit
+        stateVersion
+        nix-jetbrains-plugins
+        toolchains
+        gnome-slideshow
+        ;
     };
     users.${config.me.username} = import ../../home;
   };

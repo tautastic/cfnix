@@ -1,20 +1,29 @@
-{ config, lib, pkgs, toolchains, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  toolchains,
+  ...
+}:
 
 let
   bookmarks = import ./bookmarks.nix;
   inherit (bookmarks) fileBookmarks;
 
-  careBookmarks = lib.listToAttrs (map (lang: {
-    name = "lc${lang}";
-    value = "~/.local/care/${lang}";
-  }) (lib.attrNames toolchains));
+  careBookmarks = lib.listToAttrs (
+    map (lang: {
+      name = "lc${lang}";
+      value = "~/.local/care/${lang}";
+    }) (lib.attrNames toolchains)
+  );
   dirBookmarks = bookmarks.dirBookmarks // careBookmarks;
 
   dirAliases = builtins.mapAttrs (_: path: "cd ${path} && ls") dirBookmarks;
   fileAliases = builtins.mapAttrs (_: path: "$EDITOR ${path}") fileBookmarks;
 
-  namedDirs = lib.concatStringsSep "\n"
-    (lib.mapAttrsToList (name: path: "hash -d ${name}=${path}") dirBookmarks);
+  namedDirs = lib.concatStringsSep "\n" (
+    lib.mapAttrsToList (name: path: "hash -d ${name}=${path}") dirBookmarks
+  );
 
   toolchainEnv = lib.foldl' (acc: t: acc // (t.env or { })) { } (lib.attrValues toolchains);
 
@@ -116,7 +125,8 @@ in
       VISUAL = "vis";
       BROWSER = "librewolf";
       LOCAL_BIN = "$HOME/.local/bin";
-    } // toolchainEnv;
+    }
+    // toolchainEnv;
 
     initContent = lib.mkMerge [
       (lib.mkOrder 500 instantPrompt)
@@ -136,6 +146,8 @@ in
       diff = "diff --color=auto";
       ls = "eza -lAh --color=auto --git --header --group --group-directories-first";
       cpr = "rsync -HAXhaxvPS --numeric-ids --stats";
-    } // dirAliases // fileAliases;
+    }
+    // dirAliases
+    // fileAliases;
   };
 }

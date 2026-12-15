@@ -13,9 +13,18 @@
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
-      serif = [ "Scheherazade New" "serif" ];
-      sansSerif = [ "Noto Sans Arabic" "sans-serif" ];
-      monospace = [ "JetBrainsMono Nerd Font" "monospace" ];
+      serif = [
+        "Scheherazade New"
+        "serif"
+      ];
+      sansSerif = [
+        "Noto Sans Arabic"
+        "sans-serif"
+      ];
+      monospace = [
+        "JetBrainsMono Nerd Font"
+        "monospace"
+      ];
       emoji = [ "Noto Color Emoji" ];
     };
   };

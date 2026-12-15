@@ -16,8 +16,14 @@
             type = "filesystem";
             format = "vfat";
             mountpoint = "/boot";
-            mountOptions = [ "fmask=0077" "dmask=0077" ];
-            extraArgs = [ "-n" "BOOT" ];
+            mountOptions = [
+              "fmask=0077"
+              "dmask=0077"
+            ];
+            extraArgs = [
+              "-n"
+              "BOOT"
+            ];
           };
         };
 
@@ -28,7 +34,10 @@
             name = "cryptroot";
             content = {
               type = "btrfs";
-              extraArgs = [ "-L" "ROOT" ];
+              extraArgs = [
+                "-L"
+                "ROOT"
+              ];
               subvolumes = {
                 "@" = {
                   mountpoint = "/";
@@ -40,7 +49,10 @@
                 };
                 "@swap" = {
                   mountpoint = "/swap";
-                  mountOptions = [ "noatime" "nofail" ];
+                  mountOptions = [
+                    "noatime"
+                    "nofail"
+                  ];
                 };
               };
             };

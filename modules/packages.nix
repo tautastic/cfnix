@@ -20,7 +20,9 @@
     openssh
     usbutils
     which
-    curl wget rsync
+    curl
+    wget
+    rsync
     less
     redact
   ];

@@ -3,8 +3,15 @@
 let
   regional = "de_DE.UTF-8";
   regionalKeys = [
-    "LC_ADDRESS" "LC_IDENTIFICATION" "LC_MEASUREMENT" "LC_MONETARY" "LC_NAME"
-    "LC_NUMERIC" "LC_PAPER" "LC_TELEPHONE" "LC_TIME"
+    "LC_ADDRESS"
+    "LC_IDENTIFICATION"
+    "LC_MEASUREMENT"
+    "LC_MONETARY"
+    "LC_NAME"
+    "LC_NUMERIC"
+    "LC_PAPER"
+    "LC_TELEPHONE"
+    "LC_TIME"
   ];
 in
 {

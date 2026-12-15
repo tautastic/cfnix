@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   inherit (lib)
@@ -9,25 +14,23 @@ let
     mkIf
     mkOption
     optionalAttrs
-    types;
+    types
+    ;
 
   cfg = config.programs.vis;
 
   themeName =
-    if cfg.theme == null
-    then null
-    else lib.removeSuffix ".lua" (builtins.baseNameOf cfg.theme);
+    if cfg.theme == null then null else lib.removeSuffix ".lua" (builtins.baseNameOf cfg.theme);
 
-  luaString = value:
+  luaString =
+    value:
     let
-      escaped = builtins.replaceStrings
-        [ "\\" "'" "\n" "\r" ]
-        [ "\\\\" "\\'" "\\n" "\\r" ]
-        value;
+      escaped = builtins.replaceStrings [ "\\" "'" "\n" "\r" ] [ "\\\\" "\\'" "\\n" "\\r" ] value;
     in
-      "'${escaped}'";
+    "'${escaped}'";
 
-  luaValue = value:
+  luaValue =
+    value:
     if builtins.isBool value then
       if value then "true" else "false"
     else if builtins.isInt value then
@@ -35,48 +38,42 @@ let
     else
       luaString value;
 
-  configuredSettings =
-    filterAttrs (_: value: value != null) cfg.settings;
+  configuredSettings = filterAttrs (_: value: value != null) cfg.settings;
 
-  configuredWindowSettings =
-    filterAttrs (_: value: value != null) cfg.windowSettings;
+  configuredWindowSettings = filterAttrs (_: value: value != null) cfg.windowSettings;
 
-  renderGlobalSetting = name: value:
-    "vis.options.${name} = ${luaValue value}";
+  renderGlobalSetting = name: value: "vis.options.${name} = ${luaValue value}";
 
-  renderWindowSetting = name: value:
-    "win.options.${name} = ${luaValue value}";
+  renderWindowSetting = name: value: "win.options.${name} = ${luaValue value}";
 
-  settingsLua =
-    concatStringsSep "\n"
-      (mapAttrsToList renderGlobalSetting configuredSettings);
+  settingsLua = concatStringsSep "\n" (mapAttrsToList renderGlobalSetting configuredSettings);
 
-  windowSettingsLua =
-    concatStringsSep "\n"
-      (mapAttrsToList renderWindowSetting configuredWindowSettings);
+  windowSettingsLua = concatStringsSep "\n" (
+    mapAttrsToList renderWindowSetting configuredWindowSettings
+  );
 
-  keymapsLua =
-    concatStringsSep "\n"
-      (mapAttrsToList
-        (mode: mappings:
-          let
-            luaMode = {
-              normal = "NORMAL";
-              operatorPending = "OPERATOR_PENDING";
-              visual = "VISUAL";
-              visualLine = "VISUAL_LINE";
-              insert = "INSERT";
-              replace = "REPLACE";
-            }.${mode};
-          in
-            concatStringsSep "\n"
-              (mapAttrsToList
-                (key: action:
-                  "vis:map(vis.modes.${luaMode}, ${luaString key}, ${luaString action})"
-                )
-                mappings)
-        )
-        cfg.keymaps);
+  keymapsLua = concatStringsSep "\n" (
+    mapAttrsToList (
+      mode: mappings:
+      let
+        luaMode =
+          {
+            normal = "NORMAL";
+            operatorPending = "OPERATOR_PENDING";
+            visual = "VISUAL";
+            visualLine = "VISUAL_LINE";
+            insert = "INSERT";
+            replace = "REPLACE";
+          }
+          .${mode};
+      in
+      concatStringsSep "\n" (
+        mapAttrsToList (
+          key: action: "vis:map(vis.modes.${luaMode}, ${luaString key}, ${luaString action})"
+        ) mappings
+      )
+    ) cfg.keymaps
+  );
 
   visrc = ''
     require('vis')
@@ -147,7 +144,11 @@ in
 
           loadmethod = mkOption {
             type = types.nullOr (
-              types.enum [ "auto" "read" "mmap" ]
+              types.enum [
+                "auto"
+                "read"
+                "mmap"
+              ]
             );
             default = null;
           };
@@ -159,7 +160,7 @@ in
         };
       };
 
-      default = {};
+      default = { };
     };
 
     windowSettings = mkOption {
@@ -237,7 +238,7 @@ in
         };
       };
 
-      default = {};
+      default = { };
     };
 
     keymaps = mkOption {
@@ -245,37 +246,37 @@ in
         options = {
           normal = mkOption {
             type = types.attrsOf types.str;
-            default = {};
+            default = { };
           };
 
           operatorPending = mkOption {
             type = types.attrsOf types.str;
-            default = {};
+            default = { };
           };
 
           visual = mkOption {
             type = types.attrsOf types.str;
-            default = {};
+            default = { };
           };
 
           visualLine = mkOption {
             type = types.attrsOf types.str;
-            default = {};
+            default = { };
           };
 
           insert = mkOption {
             type = types.attrsOf types.str;
-            default = {};
+            default = { };
           };
 
           replace = mkOption {
             type = types.attrsOf types.str;
-            default = {};
+            default = { };
           };
         };
       };
 
-      default = {};
+      default = { };
     };
 
     extraLuaConfig = mkOption {
@@ -289,13 +290,12 @@ in
       cfg.package
     ];
 
-    xdg.configFile =
-      {
-        "vis/visrc.lua".text = visrc;
-      }
-      // optionalAttrs (cfg.theme != null) {
-        "vis/themes/${themeName}.lua".source = cfg.theme;
-      };
+    xdg.configFile = {
+      "vis/visrc.lua".text = visrc;
+    }
+    // optionalAttrs (cfg.theme != null) {
+      "vis/themes/${themeName}.lua".source = cfg.theme;
+    };
 
     home.sessionVariables = mkIf cfg.defaultEditor {
       EDITOR = "vis";

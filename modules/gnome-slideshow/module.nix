@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.services.gnome-slideshow;
@@ -24,17 +29,21 @@ in
       wallpaperDir = cfg.wallpaperDirectory;
       entries = builtins.readDir wallpaperDir;
 
-      isImage = name: type:
-        type == "regular" &&
-        (lib.hasSuffix ".png"  name ||
-         lib.hasSuffix ".jpg"  name ||
-         lib.hasSuffix ".jpeg" name ||
-         lib.hasSuffix ".PNG"  name ||
-         lib.hasSuffix ".JPG"  name ||
-         lib.hasSuffix ".JPEG" name);
+      isImage =
+        name: type:
+        type == "regular"
+        && (
+          lib.hasSuffix ".png" name
+          || lib.hasSuffix ".jpg" name
+          || lib.hasSuffix ".jpeg" name
+          || lib.hasSuffix ".PNG" name
+          || lib.hasSuffix ".JPG" name
+          || lib.hasSuffix ".JPEG" name
+        );
 
-      imageNames = lib.sort (a: b: a < b)
-        (lib.filter (name: isImage name entries.${name}) (builtins.attrNames entries));
+      imageNames = lib.sort (a: b: a < b) (
+        lib.filter (name: isImage name entries.${name}) (builtins.attrNames entries)
+      );
 
       n = lib.length imageNames;
 
@@ -57,15 +66,17 @@ in
       '';
     in
     {
-      assertions = [{
-        assertion = n > 0;
-        message = "gnome-slideshow: no PNG or JPEG files found in ${toString wallpaperDir}";
-      }];
+      assertions = [
+        {
+          assertion = n > 0;
+          message = "gnome-slideshow: no PNG or JPEG files found in ${toString wallpaperDir}";
+        }
+      ];
 
       home.file.".local/share/gnome-background-properties/slideshow.xml".source = slideshowXml;
 
       dconf.settings."org/gnome/desktop/background" = {
-        picture-uri      = "file://${config.home.homeDirectory}/.local/share/gnome-background-properties/slideshow.xml";
+        picture-uri = "file://${config.home.homeDirectory}/.local/share/gnome-background-properties/slideshow.xml";
         picture-uri-dark = "file://${config.home.homeDirectory}/.local/share/gnome-background-properties/slideshow.xml";
         color-shading-type = "solid";
         primary-color = "#000000";

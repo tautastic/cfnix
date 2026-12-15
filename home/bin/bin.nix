@@ -1,12 +1,10 @@
 { pkgs, ... }:
 
 let
-  mkpass = pkgs.writers.writePython3Bin "mkpass"
-    {
-      libraries = [ pkgs.python3Packages.scramp ];
-      flakeIgnore = [ "E501" ];
-    }
-    (builtins.readFile ./mkpass.py);
+  mkpass = pkgs.writers.writePython3Bin "mkpass" {
+    libraries = [ pkgs.python3Packages.scramp ];
+    flakeIgnore = [ "E501" ];
+  } (builtins.readFile ./mkpass.py);
 
   nix-passwd = pkgs.writeShellApplication {
     name = "nix-passwd";
@@ -25,7 +23,11 @@ let
   };
 in
 {
-  home.packages = [ mkpass nix-passwd solid-mcp ];
+  home.packages = [
+    mkpass
+    nix-passwd
+    solid-mcp
+  ];
 
   home.file.".local/bin/nix-make" = {
     source = ../bin/nix-make;
