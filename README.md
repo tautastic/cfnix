@@ -36,7 +36,7 @@ inside `nix shell .#redact`.
   switching, `-u` updates the flake inputs.
 - **Develop:** no toolchain is installed globally. `cd` into `~/.local/care/<lang>`
   (or use the bookmark `lc<lang>`, such as `lcgo`) and direnv loads that
-  language's tools; leaving unloads them. GoLand, WebStorm and CLion get the same
+  language's tools; leaving unloads them. GoLand and WebStorm get the same
   tools.
 - **Add or change a toolchain:** edit `toolchains.nix`; the dev shells, direnv
   files, IDE launchers and bookmarks all follow from it.

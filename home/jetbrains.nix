@@ -42,9 +42,7 @@ let
     (nix-jetbrains-plugins.lib.buildIdeWithPlugins pkgs pkgs.jetbrains.goland pluginList);
   webstorm = withToolchains "webstorm"
     (nix-jetbrains-plugins.lib.buildIdeWithPlugins pkgs pkgs.jetbrains.webstorm pluginList);
-  clion = withToolchains "clion"
-    (nix-jetbrains-plugins.lib.buildIdeWithPlugins pkgs pkgs.jetbrains.clion pluginList);
-  installed = { inherit goland webstorm clion; };
+  installed = { inherit goland webstorm; };
 in {
   home.packages = lib.attrValues installed;
 
